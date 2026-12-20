@@ -37,3 +37,9 @@ Verification: Tidak ada entri kredensial lama untuk domain/server lokal yang ter
 4. Unlock Akun di AD & Pantau Ulang Event ID 4740
   Setelah semua kredensial lama diperbaiki, lakukan Unlock akun GMS dan spadmsvc di Active Directory. Tunggu 15–30 menit, lalu jalankan kembali perintah Get-WinEvent tadi di PDC Emulator.
 Verification: Tidak ada lagi baris timestamp baru untuk GMS dari HQ-GMSAM maupun spadmsvc dari HQ-ESMS-FRONT.
+<br>
+
+Selain menggunakan ui task scheduler, bisa juga melihat menggunakan powershell, langsung dari server gms:
+```
+Get-ScheduledTask | Where-Object { $_.Principal.UserId -match "gms" } | Select-Object TaskPath, TaskName, State, @{N='RunAs';E={$_.Principal.UserId}} | Format-Table -AutoSize
+```
