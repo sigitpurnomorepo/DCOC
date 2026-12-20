@@ -43,3 +43,5 @@ Selain menggunakan ui task scheduler, bisa juga melihat menggunakan powershell, 
 ```
 Get-ScheduledTask | Where-Object { $_.Principal.UserId -match "gms" } | Select-Object TaskPath, TaskName, State, @{N='RunAs';E={$_.Principal.UserId}} | Format-Table -AutoSize
 ```
+<img width="421" height="119" alt="image" src="https://github.com/user-attachments/assets/39f98216-0cf6-4411-8aab-20ce715204ce" />
+
