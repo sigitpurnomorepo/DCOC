@@ -19,10 +19,10 @@ Pola waktu yang sangat teratur (khususnya spadmsvc yang persis setiap 15 menit) 
 
 Langkah Perbaikan di Masing-Masing Server
 Lakukan pemeriksaan berikut di HQ-GMSAM (untuk akun GMS) dan HQ-ESMS-FRONT (untuk akun spadmsvc):
-- Cek Sesi RDP yang Nyangkut (Disconnected)
+1. Cek Sesi RDP yang Nyangkut (Disconnected)
   Buka Task Manager → tab Users di kedua server. Jika ada sesi milik akun GMS atau spadmsvc yang berstatus Disconnected, klik kanan → Sign off.
 Verification: Akun tersebut tidak lagi muncul di tab Users Task Manager.
-- Cek Scheduled Task, Services & IIS App Pool
+2. Cek Scheduled Task, Services & IIS App Pool
   Periksa 3 tempat ini di HQ-GMSAM (cari GMS) dan HQ-ESMS-FRONT (cari spadmsvc):
 
   1. Task Scheduler (taskschd.msc): Sangat cocok dengan pola tepat setiap 15 menit pada spadmsvc. Cek task yang diset       Run whether user is logged on or not, lalu perbarui passwordnya.
@@ -32,10 +32,10 @@ Verification: Akun tersebut tidak lagi muncul di tab Users Task Manager.
   3. IIS Manager (inetmgr) → Application Pools: Cek kolom Identity (terutama di HQ-ESMS-FRONT yang terlihat seperti         server frontend), lalu perbarui passwordnya di Advanced Settings → Identity.
      Verification: Semua service, task, atau app pool yang memakai akun tersebut sudah diisi ulang dengan password          yang benar.
 
-- Cek Credential Manager (Jika Masih Kosong)
+3 Cek Credential Manager (Jika Masih Kosong)
   Jika di langkah 2 tidak ditemukan, buka Control Panel → Credential Manager → Windows Credentials (saat login sebagai akun tersebut atau lewat profilnya) dan hapus kredensial domain lama yang tersimpan.
 Verification: Tidak ada entri kredensial lama untuk domain/server lokal yang tersisa.
 
-- Unlock Akun di AD & Pantau Ulang Event ID 4740
+4 Unlock Akun di AD & Pantau Ulang Event ID 4740
   Setelah semua kredensial lama diperbaiki, lakukan Unlock akun GMS dan spadmsvc di Active Directory. Tunggu 15–30 menit, lalu jalankan kembali perintah Get-WinEvent tadi di PDC Emulator.
 Verification: Tidak ada lagi baris timestamp baru untuk GMS dari HQ-GMSAM maupun spadmsvc dari HQ-ESMS-FRONT.
