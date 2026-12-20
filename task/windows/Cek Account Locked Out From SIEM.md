@@ -10,6 +10,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 20 |
   Select-Object TimeCreated, @{N='User';E={$_.Properties[0].Value}}, @{N='CallerComputer';E={$_.Properties[1].Value}} |
   Format-Table -AutoSize
 ```
+<br><br>
 <img width="344" height="317" alt="image" src="https://github.com/user-attachments/assets/760d5cbe-fa23-4d14-84d7-67db2eb3b9e2" />
 
 Dari hasil tersebut, sumber lockout sudah ditemukan dengan sangat jelas. Ada 2 akun service yang sedang memicu lockout berulang kali secara otomatis setiap beberapa menit:
