@@ -29,10 +29,10 @@ Verification: Akun tersebut tidak lagi muncul di tab Users Task Manager.
     - IIS Manager (inetmgr) → Application Pools: Cek kolom Identity (terutama di HQ-ESMS-FRONT yang terlihat seperti         server frontend), lalu perbarui passwordnya di Advanced Settings → Identity.
       Verification: Semua service, task, atau app pool yang memakai akun tersebut sudah diisi ulang dengan password          yang benar.
 
-3 Cek Credential Manager (Jika Masih Kosong)
+3. Cek Credential Manager (Jika Masih Kosong)
   Jika di langkah 2 tidak ditemukan, buka Control Panel → Credential Manager → Windows Credentials (saat login sebagai akun tersebut atau lewat profilnya) dan hapus kredensial domain lama yang tersimpan.
 Verification: Tidak ada entri kredensial lama untuk domain/server lokal yang tersisa.
 
-4 Unlock Akun di AD & Pantau Ulang Event ID 4740
+4. Unlock Akun di AD & Pantau Ulang Event ID 4740
   Setelah semua kredensial lama diperbaiki, lakukan Unlock akun GMS dan spadmsvc di Active Directory. Tunggu 15–30 menit, lalu jalankan kembali perintah Get-WinEvent tadi di PDC Emulator.
 Verification: Tidak ada lagi baris timestamp baru untuk GMS dari HQ-GMSAM maupun spadmsvc dari HQ-ESMS-FRONT.
