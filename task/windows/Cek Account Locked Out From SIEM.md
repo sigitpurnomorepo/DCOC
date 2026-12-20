@@ -23,11 +23,11 @@ Lakukan pemeriksaan berikut di HQ-GMSAM (untuk akun GMS) dan HQ-ESMS-FRONT (untu
   Buka Task Manager → tab Users di kedua server. Jika ada sesi milik akun GMS atau spadmsvc yang berstatus Disconnected, klik kanan → Sign off.
 Verification: Akun tersebut tidak lagi muncul di tab Users Task Manager.
 2. Cek Scheduled Task, Services & IIS App Pool
-  Periksa 3 tempat ini di HQ-GMSAM (cari GMS) dan HQ-ESMS-FRONT (cari spadmsvc):
-  - Task Scheduler (taskschd.msc): Sangat cocok dengan pola tepat setiap 15 menit pada spadmsvc. Cek task yang diset       Run whether user is logged on or not, lalu perbarui passwordnya.
-  - Services (services.msc): Urutkan berdasarkan kolom Log On As, cari akun terkait, lalu perbarui password di tab         Log On.
-  - IIS Manager (inetmgr) → Application Pools: Cek kolom Identity (terutama di HQ-ESMS-FRONT yang terlihat seperti         server frontend), lalu perbarui passwordnya di Advanced Settings → Identity.
-     Verification: Semua service, task, atau app pool yang memakai akun tersebut sudah diisi ulang dengan password          yang benar.
+   Periksa 3 tempat ini di HQ-GMSAM (cari GMS) dan HQ-ESMS-FRONT (cari spadmsvc):
+    - Task Scheduler (taskschd.msc): Sangat cocok dengan pola tepat setiap 15 menit pada spadmsvc. Cek task yang diset       Run whether user is logged on or not, lalu perbarui passwordnya.
+    - Services (services.msc): Urutkan berdasarkan kolom Log On As, cari akun terkait, lalu perbarui password di tab         Log On.
+    - IIS Manager (inetmgr) → Application Pools: Cek kolom Identity (terutama di HQ-ESMS-FRONT yang terlihat seperti         server frontend), lalu perbarui passwordnya di Advanced Settings → Identity.
+      Verification: Semua service, task, atau app pool yang memakai akun tersebut sudah diisi ulang dengan password          yang benar.
 
 3 Cek Credential Manager (Jika Masih Kosong)
   Jika di langkah 2 tidak ditemukan, buka Control Panel → Credential Manager → Windows Credentials (saat login sebagai akun tersebut atau lewat profilnya) dan hapus kredensial domain lama yang tersimpan.
