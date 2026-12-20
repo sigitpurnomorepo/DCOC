@@ -53,5 +53,6 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20 |
   Format-Table -AutoSize
 ```
 <img width="420" height="181" alt="image" src="https://github.com/user-attachments/assets/768dc511-347a-45dc-a9a2-feb5a39df743" />
+
 Dari hasil gambar di atas, time frame nya cocok dengan yang ada di history task git pull di Task Scheduler, COCOk!
 
