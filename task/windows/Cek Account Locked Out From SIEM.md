@@ -45,3 +45,13 @@ Get-ScheduledTask | Where-Object { $_.Principal.UserId -match "gms" } | Select-O
 ```
 <img width="421" height="119" alt="image" src="https://github.com/user-attachments/assets/39f98216-0cf6-4411-8aab-20ce715204ce" />
 
+Jika ingin memantau langsung di HQ-GMSAM apakah masih ada percobaan login gagal dari akun GMS (setelah password task Git Pull diperbarui), ganti filter Event ID-nya dari 4740 menjadi 4625 (Failed Logon):
+```
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20 |
+  Where-Object { $_.Properties[5].Value -match "GMS" } |
+  Select-Object TimeCreated, @{N='User';E={$_.Properties[5].Value}}, @{N='SourceIP';E={$_.Properties[19].Value}}, @{N='Process';E={$_.Properties[18].Value}} |
+  Format-Table -AutoSize
+```
+<img width="420" height="181" alt="image" src="https://github.com/user-attachments/assets/768dc511-347a-45dc-a9a2-feb5a39df743" />
+Dari hasil gambar di atas, time frame nya cocok dengan yang ada di history task git pull di Task Scheduler, COCOk!
+
