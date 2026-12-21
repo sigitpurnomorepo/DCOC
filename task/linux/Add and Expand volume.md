@@ -91,8 +91,25 @@ mount -a
 //Reboot dan setelah itu cek partisi disk
 df -hT
 ```
-3. Expand volume root VM-DEV-RUNNER Sangfor 
+3. Expand volume /oracle/oradata/data 
 ```bash
-  // Ex
+  // Add new hard drive ISCI di failover Hyperv
+     C:\ClusterStorage\Volume48\ERPDB\vol_oracle_oradata_data_ext1.vhdx (/dev/sdm)
+
+  // Create physical volume /dev/sdm
+     /usr/sbin/pvcreate /dev/sdm
+
+  // Gabungkan ke Volume Group OraData
+     /usr/sbin/vgextend OraData /dev/sdm
+
+  // Perluas Logical Volume & Filesystem ext3 (Online)
+     /usr/sbin/lvextend -l +100%FREE /dev/OraData/OraData/
+     /sbin/resize2fs /dev/mapper/OraData-OraData
+  (Proses resize2fs untuk tambahan 200 GB bisa memakan waktu beberapa menit; biarkan sampai selesai dan jangan tekan Ctrl+C.)
+
+  // Verifikasi
+     df -hT /oracle/oradata/data
+
+  // Finish
 ```
 
