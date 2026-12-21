@@ -91,7 +91,7 @@ mount -a
 //Reboot dan setelah itu cek partisi disk
 df -hT
 ```
-3. Expand volume /oracle/oradata/data 
+3. Expand volume /oracle/oradata/data ERPDB
 ```bash
   // Add new hard drive ISCI di failover Hyperv
      C:\ClusterStorage\Volume48\ERPDB\vol_oracle_oradata_data_ext1.vhdx (/dev/sdm)
